@@ -2,6 +2,7 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { loginUser, logout } from '../Redux/authSlice/authSlice';
 import useForm from '../customHook/useForm';
+import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
 
@@ -9,8 +10,10 @@ const Login = () => {
     email:"",
     password:""
   })
+
+  const navigate=useNavigate();
    
-  const {auth}=useSelector((state)=>state);
+  const auth=useSelector((state)=>state.auth);
   console.log(auth);
   
   const dispatch=useDispatch();
@@ -21,7 +24,7 @@ const Login = () => {
   }
 
   if (auth.isAuth) {
-    return <button onClick={()=>dispatch(logout())} type='button'>Log Out</button>
+    return navigate('/dashboard')
   }
   
   return (

@@ -1,18 +1,27 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
-
+import { NavLink, useNavigate } from "react-router-dom";
+import {useDispatch} from "react-redux"
 import {
     LayoutDashboard,
     Folder,
     ClipboardList,
     Users,
     PanelLeftClose,
-    PanelLeftOpen
+    PanelLeftOpen,
+    XIcon
 } from "lucide-react";
+import { logout } from "../Redux/authSlice/authSlice";
 
 const Sidebar = () => {
 
     const [collapsed, setCollapsed] = useState(false);
+    const dispatch=useDispatch();
+    const navigate=useNavigate()
+     
+    const handleLogout=()=>{
+     dispatch(logout())
+     navigate('/')
+    }
 
     const menuItems = [
         {
@@ -42,12 +51,15 @@ const Sidebar = () => {
             ${collapsed ? "w-[75px]" : "w-[250px]"}`}>
 
             {/* Logo */}
-            <div className="p-5 text-xl font-bold border-b border-white/10">
-                {collapsed ? "W" : "WorkSphere"}
+            <div className="p-5 flex items-center justify-between text-xl font-bold border-b border-white/10">
+            {/* <div className="flex items-center justify-between"> */}
+               <button onClick={()=>setCollapsed(false)}>{collapsed ? "W" : "WorkSphere"}</button> 
+                {!collapsed && <XIcon onClick={()=>setCollapsed(true)}/>}
+                {/* </div> */}
             </div>
 
             {/* Navigation */}
-            <nav className="flex-1 p-3 space-y-2">
+            <nav className=" p-3 space-y-3">
 
                 {menuItems.map((item) => {
 
@@ -80,17 +92,12 @@ const Sidebar = () => {
             </nav>
 
             {/* Collapse Button */}
-            <button
-                onClick={() => setCollapsed(!collapsed)}
-                className="p-4 flex items-center gap-3 hover:bg-white/10"
+            {!collapsed && <div className="flex items-center justify-center p-3"><button
+                onClick={handleLogout}
+                className="p-4 w-full rounded-lg hover:bg-white/10"
             >
-                {collapsed
-                    ? <PanelLeftOpen />
-                    : <PanelLeftClose />
-                }
-
-                {!collapsed && "Collapse Sidebar"}
-            </button>
+                Logout
+            </button></div>}
 
         </aside>
     );

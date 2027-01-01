@@ -37,8 +37,8 @@ import LandingPage from "../Pages/LandingPage";
 import Project from "../Pages/Project";
 import Tasks from "../Pages/Tasks";
 import Members from "../Pages/Members";
-
-import DashboardLayout from "../Components/Layout/DashboardLayout";
+import DashboardLayout from "../Components/DashboardLayout";
+import PrivateRoute from "./PrivateRoute";
 
 const AllRoutes = () => {
 
@@ -46,15 +46,14 @@ const AllRoutes = () => {
         <Routes>
 
             {/* Public Routes */}
-            <Route path="/" element={<LandingPage />} />
+            <Route path="/" element={<PrivateRoute><LandingPage /></PrivateRoute>} />
 
             <Route path="/signup" element={<Signup />} />
 
             <Route path="/signin" element={<Login />} />
 
-
             {/* Protected Dashboard Layout */}
-            <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<DashboardLayout/>}>
 
                 {/* Default Dashboard */}
                 <Route index element={<Dashboard />} />
